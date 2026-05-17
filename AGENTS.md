@@ -8,6 +8,7 @@ Use this file when adding or changing CMS-backed pages in **any** Laravel app th
 - **Files** (`app/Cms/Pages/{key}.php` by default) = schema + **default values** for sync only.
 - **Database** (`page_contents`) = runtime source of truth for content (via `PageService::getPage()` / `page()` helper).
 - **`php artisan page:sync`** = insert **missing** `(page, section, key)` rows with defaults; **never** overwrites existing values (including after soft-delete restore).
+- **`config/pages.php` → `common_sections`** = shared sections synced under reserved page key **`__common`**; merged into **`PageService::getPage()`** only (not **`getSection()`**).
 
 ## Adding a new static page (e.g. `promotions`)
 

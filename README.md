@@ -85,6 +85,25 @@ return [
 
 Use **`getPage()`** / **`getSection()`** only when gating must not run (e.g. Filament, jobs).
 
+### Common sections (shared across pages)
+
+`config/pages.php` may define **`common_sections`**: section slugs and fields shared by every page (navbar, footer, etc.).
+
+- On **`php artisan page:sync`**, those fields are stored under a reserved internal page key **`__common`** (not a public route slug).
+- **`PageService::getPage($slug)`** merges **`__common`** sections first, then page-specific sections (`array_replace`). A page section with the same slug overrides a common section.
+- **`PageService::getSection($slug, $section)`** loads **only** that page slug — it does **not** include `__common`. Use **`getPage()`** or load **`__common`** separately when you need shared content in one section.
+
+For Inertia, pass field metadata without defaults/rules:
+
+```php
+use Banulakwin\PageBuilder\Support\PageRegistry;
+
+$definitions = PageRegistry::publicFieldMetadataBySection('home');
+$commonDefinitions = PageRegistry::publicFieldMetadataBySection('__common');
+```
+
+With **`@banulakwin/inertia-page-builder`**, use **`parseCmsSection($cms, 'section-slug', $definitions['section-slug'] ?? [])`** per section.
+
 3. **`php artisan page:sync`** uses `PageRegistry::all()` (after clearing optional registry cache) and `firstOrCreate`s rows — **never overwrites** existing values.
 
 See **[AGENTS.md](./AGENTS.md)** for step-by-step rules when adding pages or sections (AI-friendly).
@@ -174,8 +193,10 @@ Unique index: **`(page, section, key)`** (applies to soft-deleted rows too). **`
 
 | Method | Returns |
 |--------|---------|
-| `getPage(string $page)` | `[section => [key => value]]` (values as stored in DB) |
-| `getSection(string $page, string $section)` | `[key => value]` for one section |
+| `getPage(string $page)` | `[section => [key => value]]` — merges **`__common`** then page-specific rows |
+| `getSection(string $page, string $section)` | `[key => value]` for one section on that page only (no **`__common`** merge) |
+| `getPageWhenEnabled(string $page)` | Same as **`getPage()`** after catalog check |
+| `getSectionWhenEnabled(string $page, string $section)` | Same as **`getSection()`** after catalog check |
 
 ### Resolving `PageService` (prefer dependency injection)
 

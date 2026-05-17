@@ -2,6 +2,16 @@
 
 All notable changes to `banulakwin/laravel-page-builder` will be documented in this file.
 
+## 1.0.1 — 2026-05-18
+
+### Added
+- README: **`common_sections`** / reserved **`__common`** page key, merge behavior in **`getPage()`**, and **`getSection()`** scope.
+- PHPUnit: **`PageRegistryTest`** (definitions fallback, **`common_sections`**, **`publicFieldMetadataBySection`** stripping).
+- PHPUnit: **`PageCatalogTest`** (empty catalog, bool shorthand, **`enabled`** flag).
+
+### Documentation
+- **`PageService`** method table in README includes **`getPageWhenEnabled`** / **`getSectionWhenEnabled`**.
+
 ## 1.0.0 — 2026-05-17
 
 ### Added
