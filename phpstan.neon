@@ -1,0 +1,18 @@
+parameters:
+    level: max
+    paths:
+        - src
+    bootstrapFiles:
+        - vendor/autoload.php
+    ignoreErrors:
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Builder.*withTrashed#'
+        - '#Cannot call method (firstOrCreate|updateOrCreate|trashed|restore)\(\) on mixed#'
+        - '#Cannot cast mixed to (string|int)#'
+        - '#expects array<string, array<string, mixed>>, array<mixed, mixed> given#'
+        - '#expects array<string, mixed>, array<mixed, mixed> given#'
+        - '#Method .+ should return .+ but returns array#'
+        - '#Possibly invalid array key type mixed#'
+        - '#Offset .+ always exists and is not nullable#'
+        - '#Call to function is_array\(\) with .+ will always evaluate to true#'
+        - '#Parameter .+ of array_values is already a list#'
+        - '#Method .+ should return list<array<string, mixed>> but returns list<array<mixed>>#'
